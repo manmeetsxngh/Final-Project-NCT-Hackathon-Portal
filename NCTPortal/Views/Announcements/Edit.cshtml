@@ -1,0 +1,61 @@
+﻿@model NCTPortal.Models.Announcement
+@{
+    ViewData["Title"] = "Edit Announcement";
+}
+<h3>Edit Announcement</h3>
+
+<form method="post" asp-action="Edit">
+    @Html.AntiForgeryToken()
+    <input type="hidden" name="Id" value="@Model.Id" />
+
+    <div class="mb-3">
+        <label class="form-label">Title</label>
+        <input class="form-control" name="Title" value="@Model.Title" required />
+    </div>
+
+    <div class="mb-3">
+        <label class="form-label">Audience</label>
+        <select class="form-select" name="Audience">
+            @if (Model.Audience == "all")
+            {
+                <option value="all" selected>All</option>
+            }
+            else
+            {
+                <option value="all">All</option>
+            }
+            @if (Model.Audience == "students")
+            {
+                <option value="students" selected>Students</option>
+            }
+            else
+            {
+                <option value="students">Students</option>
+            }
+            @if (Model.Audience == "mentors")
+            {
+                <option value="mentors" selected>Mentors</option>
+            }
+            else
+            {
+                <option value="mentors">Mentors</option>
+            }
+            @if (Model.Audience == "judges")
+            {
+                <option value="judges" selected>Judges</option>
+            }
+            else
+            {
+                <option value="judges">Judges</option>
+            }
+        </select>
+    </div>
+
+    <div class="mb-3">
+        <label class="form-label">Body (HTML allowed)</label>
+        <textarea class="form-control" name="Body" rows="8">@Model.Body</textarea>
+    </div>
+
+    <button class="btn btn-primary">Save</button>
+    <a class="btn btn-outline-secondary" href="/Announcements">Back</a>
+</form>

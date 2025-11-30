@@ -1,0 +1,20 @@
+﻿@model IEnumerable<NCTPortal.Controllers.MentorFeedbackAdminController.Row>
+@{
+    ViewData["Title"] = "Mentor Feedback (All Teams)";
+}
+<h3>Mentor Feedback – All Teams</h3>
+
+<table class="table table-striped align-middle">
+    <thead><tr><th>Team</th><th class="text-end">Entries</th><th class="text-end">Last Updated</th><th class="text-end"></th></tr></thead>
+    <tbody>
+        @foreach (var r in Model)
+        {
+            <tr>
+                <td>@r.TeamName</td>
+                <td class="text-end">@r.Count</td>
+                <td class="text-end">@r.LastUpdated.ToLocalTime().ToString("g")</td>
+                <td class="text-end"><a class="btn btn-sm btn-outline-primary" href="/MentorFeedbackAdmin/Team/@r.TeamId">Open</a></td>
+            </tr>
+        }
+    </tbody>
+</table>

@@ -1,0 +1,272 @@
+﻿@{
+    Layout = null; // certificate is a full-page layout
+    var title = "Participation Certificate";
+}
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="utf-8" />
+    <title>@title</title>
+
+    <style>
+        /* Page background */
+        body {
+            margin: 0;
+            font-family: system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
+            background: radial-gradient(circle at top left, #eef5ff 0, #f7f7fb 40%, #ffffff 100%);
+            color: #111827;
+        }
+
+        .page-wrap {
+            min-height: 100vh;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            justify-content: center;
+            padding: 32px 16px;
+        }
+
+        /* Action bar */
+        .action-bar {
+            width: 100%;
+            max-width: 1100px;
+            display: flex;
+            justify-content: flex-end;
+            gap: 12px;
+            margin-bottom: 12px;
+        }
+
+        .btn {
+            border-radius: 999px;
+            padding: 8px 18px;
+            font-size: 14px;
+            border: 1px solid transparent;
+            cursor: pointer;
+            transition: all .15s ease;
+        }
+
+        .btn-primary {
+            background: linear-gradient(135deg, #2563eb, #4f46e5);
+            color: #fff;
+            box-shadow: 0 8px 20px rgba(37, 99, 235, 0.35);
+        }
+
+            .btn-primary:hover {
+                transform: translateY(-1px);
+                box-shadow: 0 10px 26px rgba(37, 99, 235, 0.45);
+            }
+
+        .btn-outline {
+            background: #ffffff;
+            border-color: #d1d5db;
+            color: #111827;
+        }
+
+            .btn-outline:hover {
+                background: #f3f4f6;
+            }
+
+        /* Certificate card */
+        .cert-shell {
+            width: 100%;
+            max-width: 1100px;
+            background: #f9fafb;
+            border-radius: 28px;
+            padding: 32px;
+            box-shadow: 0 30px 60px rgba(15, 23, 42, 0.18), 0 0 0 1px rgba(148, 163, 184, 0.25);
+        }
+
+        .cert-inner {
+            border-radius: 24px;
+            background: #ffffff;
+            padding: 64px 72px;
+            box-shadow: 0 0 0 1px rgba(229, 231, 235, .9);
+        }
+
+        .cert-header {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            margin-bottom: 48px;
+            gap: 16px;
+        }
+
+        .brand {
+            display: flex;
+            align-items: center;
+            gap: 14px;
+        }
+
+        .brand-logo {
+            height: 44px;
+            width: auto;
+        }
+
+        .brand-text-main {
+            font-weight: 700;
+            letter-spacing: .08em;
+            font-size: 12px;
+            text-transform: uppercase;
+            color: #4b5563;
+        }
+
+        .brand-text-sub {
+            font-size: 14px;
+            color: #9ca3af;
+        }
+
+        .cert-meta {
+            text-align: right;
+            font-size: 13px;
+            color: #9ca3af;
+        }
+
+        .cert-title {
+            font-size: 40px;
+            font-weight: 800;
+            letter-spacing: .04em;
+            text-transform: uppercase;
+            margin-bottom: 32px;
+        }
+
+        .cert-subline {
+            font-size: 18px;
+            color: #6b7280;
+            margin-bottom: 36px;
+        }
+
+        .cert-name-label {
+            font-size: 14px;
+            text-transform: uppercase;
+            letter-spacing: .16em;
+            color: #9ca3af;
+            margin-bottom: 6px;
+        }
+
+        .cert-name {
+            font-size: 30px;
+            font-weight: 700;
+            margin-bottom: 8px;
+        }
+
+        .cert-role {
+            font-size: 16px;
+            color: #4b5563;
+            margin-bottom: 40px;
+        }
+
+        .cert-footer {
+            border-top: 1px solid #e5e7eb;
+            padding-top: 18px;
+            margin-top: 40px;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            font-size: 13px;
+            color: #6b7280;
+        }
+
+        .sig-line {
+            border-top: 1px solid #d1d5db;
+            width: 180px;
+            margin-bottom: 4px;
+        }
+
+        .sig-label {
+            font-size: 12px;
+            text-transform: uppercase;
+            letter-spacing: .14em;
+            color: #9ca3af;
+        }
+
+        /* Print styles: hide buttons, simplify background */
+        @@media print {
+            body {
+                background: #ffffff !important;
+            }
+
+            .action-bar {
+                display: none !important;
+            }
+
+            .page-wrap {
+                padding: 0;
+            }
+
+            .cert-shell {
+                box-shadow: none !important;
+            }
+        }
+    </style>
+</head>
+<body>
+    <div class="page-wrap">
+        <!-- Buttons (hidden on print) -->
+        <div class="action-bar no-print">
+            <button class="btn btn-outline" type="button" onclick="window.history.back()">
+                ← Back
+            </button>
+            <button class="btn btn-primary" type="button" onclick="window.print()">
+                ⬇ Download / Print
+            </button>
+        </div>
+
+        <!-- Certificate -->
+        <div class="cert-shell">
+            <div class="cert-inner">
+                <div class="cert-header">
+                    <div class="brand">
+                        <!-- Update path if your logo is somewhere else -->
+                        <img src="~/images/NCT-Logo-H-1 (1).webp"
+                             alt="NCT Logo"
+                             class="brand-logo" />
+                        <div>
+                            <div class="brand-text-main">NCT HACKATHON</div>
+                            <div class="brand-text-sub">@ViewBag.EventName</div>
+                        </div>
+                    </div>
+
+                    <div class="cert-meta">
+                        <div>Issued: @ViewBag.EventDate</div>
+                    </div>
+                </div>
+
+                <div class="cert-title">
+                    Certificate of Participation
+                </div>
+
+                <div class="cert-subline">
+                    This certifies that
+                </div>
+
+                <div class="cert-name-label">Participant Name</div>
+                <div class="cert-name">
+                    @ViewBag.PersonName
+                </div>
+
+                <div class="cert-role">
+                    participated in the NCT Hackathon Coding Club.
+                </div>
+
+                <div class="cert-footer">
+                    <div style="text-align:center;">
+                        <div style="font-size:16px; font-weight:600; margin-bottom:4px;">
+                            Subagini Manivanan
+                        </div>
+
+                        <div class="sig-line"></div>
+
+                        <div class="sig-label">Event Coordinator</div>
+                    </div>
+
+                    <div>
+                        © @DateTime.UtcNow.Year NCT Hackathon
+                    </div>
+                </div>
+
+            </div>
+        </div>
+    </div>
+</body>
+</html>

@@ -1,0 +1,79 @@
+﻿@model NCTPortal.Models.ScheduleSlot
+@{
+    ViewData["Title"] = "Edit Slot";
+    var teams = (IEnumerable<NCTPortal.Models.Team>)ViewBag.Teams ?? Enumerable.Empty<NCTPortal.Models.Team>();
+    string startLocal = (string)ViewBag.StartLocal;
+    int minutes = (int)ViewBag.Minutes;
+}
+<h3>Edit Slot</h3>
+
+<form asp-controller="Schedule" asp-action="Edit" method="post">
+    @Html.AntiForgeryToken()
+    <input type="hidden" name="id" value="@Model.Id" />
+
+    <div class="mb-3">
+        <label class="form-label">Team (optional)</label>
+        <select name="teamId" class="form-select">
+            <option value="">-- Unassigned --</option>
+            @foreach (var t in teams)
+            {
+                if (Model.TeamId == t.Id)
+                {
+                    <option value="@t.Id" selected>@t.Name</option>
+                }
+                else
+                {
+                    <option value="@t.Id">@t.Name</option>
+                }
+            }
+        </select>
+    </div>
+
+    <div class="row g-2 mb-3">
+        <div class="col-md-6">
+            <label class="form-label">Start (Local)</label>
+            <input class="form-control" type="datetime-local" name="startLocal" required value="@startLocal" />
+        </div>
+        <div class="col-md-3">
+            <label class="form-label">Duration (minutes)</label>
+            <input class="form-control" type="number" name="minutes" value="@minutes" min="5" required />
+        </div>
+        <div class="col-md-3">
+            <label class="form-label">Room</label>
+            <input class="form-control" name="room" value="@Model.Room" />
+        </div>
+    </div>
+
+    <div class="mb-3">
+        <label class="form-label">Status</label>
+        <select name="status" class="form-select">
+            @if (Model.Status == "scheduled")
+            {
+                <option value="scheduled" selected>scheduled</option>
+            }
+            else
+            {
+                <option value="scheduled">scheduled</option>
+            }
+            @if (Model.Status == "done")
+            {
+                <option value="done" selected>done</option>
+            }
+            else
+            {
+                <option value="done">done</option>
+            }
+            @if (Model.Status == "no_show")
+            {
+                <option value="no_show" selected>no_show</option>
+            }
+            else
+            {
+                <option value="no_show">no_show</option>
+            }
+        </select>
+    </div>
+
+    <button class="btn btn-primary">Save</button>
+    <a class="btn btn-outline-secondary" href="/Schedule">Back</a>
+</form>

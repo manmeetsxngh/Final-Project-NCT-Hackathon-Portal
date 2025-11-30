@@ -1,0 +1,25 @@
+﻿@model NCTPortal.Models.MentorFeedback
+@{
+    ViewData["Title"] = "Edit Mentor Feedback";
+    var teamName = (string?)ViewBag.TeamName ?? $"Team #{Model.TeamId}";
+}
+<h3>Edit Feedback – @teamName</h3>
+
+<form method="post">
+    @Html.AntiForgeryToken()
+
+    <div class="mb-3">
+        <label class="form-label">Title (optional)</label>
+        <input class="form-control" name="Title" value="@Model.Title" />
+    </div>
+
+    
+
+    <div class="mb-3">
+        <label class="form-label">Comment</label>
+        <textarea class="form-control" name="Comment" rows="8">@Model.Comment</textarea>
+    </div>
+
+    <button class="btn btn-primary">Save</button>
+    <a class="btn btn-outline-secondary ms-2" href="/MentorFeedback">Back</a>
+</form>

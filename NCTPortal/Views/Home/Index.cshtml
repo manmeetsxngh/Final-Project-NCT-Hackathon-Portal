@@ -1,0 +1,74 @@
+﻿@{
+    ViewData["Title"] = "Welcome";
+}
+
+<section class="py-5 bg-light border-bottom">
+    <div class="container">
+        <div class="row align-items-center g-4">
+            <div class="col-lg-7">
+                <h1 class="display-5 fw-bold mb-3">NCT Hackathon Portal</h1>
+                <p class="lead mb-4">
+                    Submit projects, manage team schedules, judge with rubrics, and see live leaderboards — all in one place.
+                    This portal supports Students, Mentors, Judges, and Coordinators throughout the event.
+                </p>
+                <div class="d-flex flex-wrap gap-2">
+                    <a class="btn btn-primary btn-lg" href="/Identity/Account/Login">Log in</a>
+                    <a class="btn btn-outline-primary btn-lg" href="/Identity/Account/Register">Create account</a>
+                    <a class="btn btn-outline-secondary btn-lg" href="/Public/Leaderboard">Live leaderboard</a>
+                </div>
+                <p class="text-muted mt-3">No account yet? Click “Create account” to register first.</p>
+            </div>
+            <div class="col-lg-5">
+                <div class="ratio ratio-16x9 rounded shadow-sm bg-white d-flex align-items-center justify-content-center">
+                    <div class="p-3 text-center">
+                        <h5 class="mb-2">Event Highlights</h5>
+                        <ul class="text-start small mb-0">
+                            <li>Team submissions with file uploads</li>
+                            <li>Presentation schedule & no-show tracking</li>
+                            <li>Rubric-based judging & weighted scoring</li>
+                            <li>Private + public leaderboards</li>
+                            <li>Announcements & email notifications</li>
+                        </ul>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+</section>
+
+<section class="py-5">
+    <div class="container">
+        <div class="row g-4">
+            <div class="col-md-4">
+                <div class="card h-100 shadow-sm">
+                    <div class="card-body">
+                        <h5 class="card-title">For Students</h5>
+                        <p class="card-text">Create a team, upload your project, check your presentation slot and follow announcements.</p>
+                    </div>
+                </div>
+            </div>
+            <div class="col-md-4">
+                <div class="card h-100 shadow-sm">
+                    <div class="card-body">
+                        <h5 class="card-title">For Judges</h5>
+                        <p class="card-text">Score teams using the active rubric and see real-time ranking in the private leaderboard.</p>
+                    </div>
+                </div>
+            </div>
+            <div class="col-md-4">
+                <div class="card h-100 shadow-sm">
+                    <div class="card-body">
+                        <h5 class="card-title">For Coordinators</h5>
+                        <p class="card-text">Publish announcements, manage schedules, configure rubrics and monitor results.</p>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <div class="text-center mt-5">
+            <a class="btn btn-outline-secondary" href="/Announcements">View announcements</a>
+            <a class="btn btn-outline-secondary ms-2" href="/Home/About">About</a>
+            <a class="btn btn-outline-secondary ms-2" href="/Home/Privacy">Privacy</a>
+        </div>
+    </div>
+</section>

@@ -1,0 +1,44 @@
+@model IEnumerable<NCTPortal.Models.Team>
+
+@{
+    ViewData["Title"] = "Teams";
+    var myTeamId = ViewBag.MyTeamId as int?;
+    bool isStudent = User.IsInRole("Student");
+}
+
+<h3>Teams</h3>
+<table class="table table-striped">
+    <thead>
+        <tr><th>Name</th><th>Track</th><th>College</th><th>Members</th><th></th></tr>
+    </thead>
+    <tbody>
+        @foreach (var t in Model)
+        {
+            <tr>
+                <td>@t.Name</td>
+                <td>@t.Track</td>
+                <td>@t.College</td>
+                <td>@(t.Members?.Count ?? 0)</td>
+                <td>
+                    @if (isStudent)
+                    {
+                        if (myTeamId == t.Id)
+                        {
+                            <form method="post" asp-action="Leave" asp-controller="Teams" asp-route-teamId="@t.Id">
+                                @Html.AntiForgeryToken()
+                                <button class="btn btn-sm btn-outline-danger">Leave</button>
+                            </form>
+                        }
+                        else if (myTeamId == null)
+                        {
+                            <form method="post" asp-action="Join" asp-controller="Teams" asp-route-teamId="@t.Id">
+                                @Html.AntiForgeryToken()
+                                <button class="btn btn-sm btn-success">Join</button>
+                            </form>
+                        }
+                    }
+                </td>
+            </tr>
+        }
+    </tbody>
+</table>

@@ -1,0 +1,35 @@
+﻿@model NCTPortal.Models.JudgeFeedback
+@{
+    ViewData["Title"] = "Judge Feedback";
+    var teamName = (string?)ViewBag.TeamName ?? $"Team #{Model.TeamId}";
+    var round = (string?)ViewBag.Round;
+}
+<h3>Feedback – @teamName @if(!string.IsNullOrWhiteSpace(round)){
+<text>(@round)</text>
+}
+</h3>
+
+@if (TempData["Msg"] != null)
+{
+    <div class="alert alert-info">@TempData["Msg"]</div>
+}
+
+<form method="post" asp-action="Feedback">
+    @Html.AntiForgeryToken()
+    <input type="hidden" name="teamId" value="@Model.TeamId" />
+    <input type="hidden" name="round" value="@Model.Round" />
+
+    <div class="mb-3">
+        <label class="form-label">Title (optional)</label>
+        <input class="form-control" name="title" value="@Model.Title" placeholder="Overall thoughts / Highlights" />
+    </div>
+
+    <div class="mb-3">
+        <label class="form-label">Comment</label>
+        <textarea class="form-control" name="comment" rows="8" placeholder="Write constructive, respectful feedback...">@Model.Comment</textarea>
+        <div class="form-text">Share strengths first, then actionable improvements.</div>
+    </div>
+
+    <button class="btn btn-primary">Save Feedback</button>
+    <a class="btn btn-outline-secondary ms-2" href="/Judging/Queue">Back</a>
+</form>

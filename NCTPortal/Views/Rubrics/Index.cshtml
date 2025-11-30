@@ -1,0 +1,55 @@
+﻿@model IEnumerable<NCTPortal.Models.Rubric>
+@{
+    ViewData["Title"] = "Rubrics";
+}
+<h3>Rubrics</h3>
+
+@if (TempData["Msg"] != null)
+{
+    <div class="alert alert-success">@TempData["Msg"]</div>
+}
+
+<p>
+    <a class="btn btn-primary" href="/Rubrics/Create">New Rubric</a>
+</p>
+
+<table class="table table-striped align-middle">
+    <thead>
+        <tr><th>Name</th><th>Criteria</th><th>Status</th><th class="text-end">Actions</th></tr>
+    </thead>
+    <tbody>
+        @foreach (var r in Model)
+        {
+            <tr>
+                <td>@r.Name</td>
+                <td>@(r.Criteria?.Count ?? 0)</td>
+                <td>
+                    @if (r.IsActive)
+                    {
+                        <span class="badge text-bg-success">Active</span>
+                    }
+                    else
+                    {
+                        <span class="badge text-bg-secondary">Inactive</span>
+                    }
+                </td>
+                <td class="text-end">
+                    <a class="btn btn-sm btn-outline-primary" href="/Rubrics/Edit/@r.Id">Edit</a>
+
+                    <form asp-controller="Rubrics" asp-action="Activate" asp-route-id="@r.Id" method="post" class="d-inline">
+                        @Html.AntiForgeryToken()
+                        @if (!r.IsActive)
+                        {
+                            <button class="btn btn-sm btn-outline-success" title="Set as Active">Activate</button>
+                        }
+                    </form>
+
+                    <form asp-controller="Rubrics" asp-action="Delete" asp-route-id="@r.Id" method="post" class="d-inline">
+                        @Html.AntiForgeryToken()
+                        <button class="btn btn-sm btn-outline-danger" onclick="return confirm('Delete this rubric?')">Delete</button>
+                    </form>
+                </td>
+            </tr>
+        }
+    </tbody>
+</table>

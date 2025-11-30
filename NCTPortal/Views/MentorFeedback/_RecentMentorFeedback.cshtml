@@ -1,0 +1,31 @@
+﻿@model IEnumerable<NCTPortal.Models.MentorFeedback>
+
+@if (Model == null || !Model.Any())
+{
+    <p class="text-muted mb-0">No mentor feedback yet.</p>
+}
+else
+{
+    <ul class="list-unstyled mb-0">
+        @foreach (var fb in Model)
+        {
+            <li class="mb-2">
+                <div class="fw-semibold">
+                    @if (!string.IsNullOrWhiteSpace(fb.Title))
+                    {
+                        @fb.Title
+                    }
+                    else
+                    {
+                        @:Feedback
+                    }
+                </div>
+                <div class="small text-muted">
+                    @fb.Team?.Name ?? $"Team #@fb.TeamId" —
+                    @((fb.UpdatedAt ?? fb.CreatedAt).ToLocalTime().ToString("yyyy-MM-dd HH:mm"))
+                </div>
+                <div>@fb.Comment</div>
+            </li>
+        }
+    </ul>
+}

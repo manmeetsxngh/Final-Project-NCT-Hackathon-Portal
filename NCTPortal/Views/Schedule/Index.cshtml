@@ -1,0 +1,55 @@
+﻿@{
+    var isCoordinator = User.IsInRole("Coordinator");
+}
+
+<h3>Schedule</h3>
+
+<!-- top filter row ... -->
+
+<div class="d-flex gap-2">
+    <button type="submit" form="filterForm" class="btn btn-outline-primary">Filter</button>
+
+    @if (isCoordinator)
+    {
+        <a class="btn btn-primary" asp-action="Create">New Slot</a>
+    }
+</div>
+
+<table class="table">
+    <thead>
+        <tr>
+            <th>Start (Local)</th>
+            <th>End (Local)</th>
+            <th>Room</th>
+            <th>Team</th>
+            <th>Status</th>
+            <th></th>
+        </tr>
+    </thead>
+    <tbody>
+        @foreach (var s in Model)
+        {
+            <tr>
+                <td>@s.StartUtc.ToLocalTime()</td>
+                <td>@s.EndUtc.ToLocalTime()</td>
+                <td>@s.Room</td>
+                <td>@s.Team?.Name</td>
+                <td><span class="badge bg-secondary">@s.Status</span></td>
+                <td class="text-end">
+                    @if (isCoordinator)
+                    {
+                        <a class="btn btn-sm btn-outline-primary" asp-action="Edit" asp-route-id="@s.Id">Edit</a>
+                        <form method="post" asp-action="Delete" asp-route-id="@s.Id" class="d-inline">
+                            @Html.AntiForgeryToken()
+                            <button class="btn btn-sm btn-outline-danger">Delete</button>
+                        </form>
+                        <form method="post" asp-action="MarkNoShow" asp-route-id="@s.Id" class="d-inline">
+                            @Html.AntiForgeryToken()
+                            <button class="btn btn-sm btn-warning">No Show</button>
+                        </form>
+                    }
+                </td>
+            </tr>
+        }
+    </tbody>
+</table>

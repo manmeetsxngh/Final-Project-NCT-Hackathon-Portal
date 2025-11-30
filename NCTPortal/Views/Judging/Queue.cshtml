@@ -1,0 +1,23 @@
+@model IEnumerable<NCTPortal.Models.Team>
+@{
+    ViewData["Title"] = "Scoring Queue";
+}
+<h3>Scoring Queue</h3>
+@if (TempData["Msg"] != null)
+{
+    <div class="alert alert-success">@TempData["Msg"]</div>
+}
+
+<table class="table table-striped">
+    <thead><tr><th>Team</th><th>Submissions</th><th></th></tr></thead>
+    <tbody>
+        @foreach (var t in Model)
+        {
+            <tr>
+                <td>@t.Name</td>
+                <td>@(t.Submissions?.Count ?? 0)</td>
+                <td><a class="btn btn-sm btn-primary" href="/Judging/ScoreTeam/@t.Id">Score</a></td>
+            </tr>
+        }
+    </tbody>
+</table>

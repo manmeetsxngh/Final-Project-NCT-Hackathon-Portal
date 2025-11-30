@@ -1,0 +1,108 @@
+@model IEnumerable<NCTPortal.Controllers.SubmissionsController.SubmissionRowVM>
+@{
+    ViewData["Title"] = "All Submissions";
+}
+
+<style>
+    .sub-table-container {
+        background: #fff;
+        padding: 25px;
+        border-radius: 14px;
+        box-shadow: 0 4px 15px rgba(0,0,0,0.07);
+    }
+
+    table {
+        width: 100%;
+        border-collapse: collapse;
+        font-size: 16px;
+    }
+
+    th {
+        background: linear-gradient(135deg, #6a11cb, #2575fc);
+        color: #fff;
+        padding: 12px;
+    }
+
+    td {
+        padding: 12px;
+        border-bottom: 1px solid #eee;
+    }
+
+    .btn-sm {
+        padding: 6px 12px;
+        font-size: 14px;
+        border-radius: 6px;
+    }
+
+    .badge {
+        padding: 6px 10px;
+        border-radius: 20px;
+        font-size: 13px;
+        font-weight: 600;
+    }
+
+    .badge-green {
+        background: #4CAF50;
+        color: white;
+    }
+
+    .badge-red {
+        background: #ff5252;
+        color: white;
+    }
+</style>
+
+<div class="container mt-4 mb-5">
+    <h2 class="mb-3 fw-bold">All Submissions</h2>
+    <p class="text-muted mb-4">View all project submissions from teams</p>
+
+    <div class="sub-table-container">
+        <table class="table table-hover">
+            <thead>
+                <tr>
+                    <th>Team</th>
+                    <th>Title</th>
+                    <th>Type</th>
+                    <th>Score Status</th>
+                    <th>Repo</th>
+                    <th>File</th>
+                </tr>
+            </thead>
+            <tbody>
+                @foreach (var s in Model)
+                {
+                    <tr>
+                        <td>@s.TeamName</td>
+                        <td>@s.Title</td>
+                        <td>@s.Type</td>
+                        <td>
+                            @if (s.Scored)
+                            {
+                                <span class="badge badge-green">Scored</span>
+                            }
+                            else
+                            {
+                                <span class="badge badge-red">Pending</span>
+                            }
+                        </td>
+                        <td>
+                            @if (!string.IsNullOrWhiteSpace(s.RepoUrl))
+                            {
+                                <a href="@s.RepoUrl" target="_blank" class="btn btn-outline-primary btn-sm">Repo</a>
+                            }
+                        </td>
+                        <td>
+                            @if (!string.IsNullOrWhiteSpace(s.FilePath))
+                            {
+                                <a href="@Url.Action("Download", "Submissions", new { path = s.FilePath })"
+                                   class="btn btn-primary btn-sm">
+                                    Download
+                                </a>
+                            }
+                        </td>
+                    </tr>
+                }
+            </tbody>
+        </table>
+    </div>
+</div>

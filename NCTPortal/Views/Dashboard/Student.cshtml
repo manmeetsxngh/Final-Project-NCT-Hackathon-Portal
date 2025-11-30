@@ -1,0 +1,182 @@
+@model NCTPortal.ViewModels.StudentDashboardViewModel
+@{
+    ViewData["Title"] = "Student Dashboard";
+}
+
+@if (TempData["Msg"] != null)
+{
+    <div class="alert alert-info">@TempData["Msg"]</div>
+}
+
+<style>
+    .card-lite {
+        border: 0;
+        border-radius: 18px;
+        box-shadow: 0 10px 26px rgba(0,0,0,.08);
+    }
+
+    .pill {
+        background: #f5f7ff;
+        border-radius: 12px;
+        padding: 10px 14px;
+        display: inline-block;
+    }
+
+    .kpi {
+        display: flex;
+        gap: 12px;
+        align-items: center;
+    }
+
+        .kpi .dot {
+            width: 12px;
+            height: 12px;
+            border-radius: 12px;
+            background: linear-gradient(135deg,#7c5cff,#38bdf8);
+        }
+</style>
+
+<div class="container py-4">
+
+    <!-- Header + Actions -->
+    <div class="d-flex justify-content-between align-items-center mb-3">
+        <h2 class="mb-0">Student Dashboard</h2>
+        <div class="d-flex gap-2">
+            <a class="btn btn-success" href="/Submissions/Upload">New Submission</a>
+            <a class="btn btn-outline-primary" href="/Certificates/My">My Certificate</a>
+        </div>
+    </div>
+
+    <!-- Summary card -->
+    <div class="card card-lite mb-4">
+        <div class="card-body">
+            <div class="d-flex flex-wrap align-items-center gap-3">
+                <div class="pill"><strong>User:</strong> @Model.Me.UserName</div>
+                <div class="pill"><strong>Email:</strong> @Model.Me.Email</div>
+                <div class="pill"><strong>Team:</strong> @(Model.Team?.Name ?? "No team yet")</div>
+            </div>
+
+            <div class="mt-3 d-flex flex-wrap gap-3">
+                <a class="btn btn-primary" href="/Teams/Create">Create Team</a>
+                <a class="btn btn-outline-secondary" href="/Teams/Mine">My Team</a>
+                <a class="btn btn-outline-success" href="/Submissions/Mine">My Submissions</a>
+                <a class="btn btn-outline-primary" href="/Challenges">Open Challenges</a>
+                <a class="btn btn-outline-info" href="/Leaderboard">Leaderboard</a>
+            </div>
+        </div>
+    </div>
+
+    <div class="row g-3">
+        <!-- Upcoming schedule -->
+        <div class="col-lg-6">
+            <div class="card card-lite h-100">
+                <div class="card-body">
+                    <div class="d-flex justify-content-between align-items-center mb-2">
+                        <div class="kpi"><span class="dot"></span><h5 class="mb-0">Upcoming schedule</h5></div>
+                        @if (Model.Team != null)
+                        {
+                            <a class="btn btn-sm btn-outline-secondary" href="/Schedule">View all</a>
+                        }
+                    </div>
+
+                    @if (Model.UpcomingSlots?.Any() == true)
+                    {
+                        <table class="table table-sm">
+                            <thead>
+                                <tr>
+                                    <th>Start (Local)</th>
+                                    <th>Status</th>
+                                </tr>
+                            </thead>
+                            <tbody>
+                                @foreach (var s in Model.UpcomingSlots)
+                                {
+                                    <tr>
+                                        <td>@s.StartUtc.ToLocalTime().ToString("yyyy-MM-dd HH:mm")</td>
+                                        <td>@s.Status</td>
+                                    </tr>
+                                }
+                            </tbody>
+                        </table>
+                    }
+                    else
+                    {
+                        <p class="text-muted mb-0">
+                            @if (Model.Team == null)
+                            {
+                                <span>Create or join a team to see scheduled slots.</span>
+                            }
+                            else
+                            {
+                                <span>No upcoming slots.</span>
+                            }
+                        </p>
+                    }
+                </div>
+            </div>
+        </div>
+
+        <!-- Recent submissions -->
+        <div class="col-lg-6">
+            <div class="card card-lite h-100">
+                <div class="card-body">
+                    <div class="d-flex justify-content-between align-items-center mb-2">
+                        <div class="kpi"><span class="dot"></span><h5 class="mb-0">My submissions</h5></div>
+                        <a class="btn btn-sm btn-outline-secondary" href="/Submissions/Mine">View all</a>
+                    </div>
+
+                    @if (Model.Submissions?.Any() == true)
+                    {
+                        <table class="table table-sm">
+                            <thead>
+                                <tr>
+                                    <th>Title</th>
+                                    <th>Type</th>
+                                    <th>Created</th>
+                                </tr>
+                            </thead>
+                            <tbody>
+                                @foreach (var s in Model.Submissions)
+                                {
+                                    <tr>
+                                        <td>@s.Title</td>
+                                        <td>@s.Type</td>
+                                        <td>@s.CreatedAt.ToLocalTime().ToString("yyyy-MM-dd HH:mm")</td>
+                                    </tr>
+                                }
+                            </tbody>
+                        </table>
+                    }
+                    else
+                    {
+                        <p class="text-muted mb-0">No submissions yet. Start by uploading one.</p>
+                    }
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Announcements block -->
+    <div class="card card-lite mt-4">
+        <div class="card-body">
+            <div class="kpi mb-2"><span class="dot"></span><h5 class="mb-0">Announcements</h5></div>
+            <div id="ann-student-wrap">
+                <div class="text-muted">Loading announcements…</div>
+            </div>
+        </div>
+    </div>
+</div>
+
+@section Scripts {
+    <script>
+        (function loadStudentAnnouncements() {
+            fetch('/Announcements/Latest?count=5&audience=students')
+                .then(r => r.text())
+                .then(html => { document.getElementById('ann-student-wrap').innerHTML = html; })
+                .catch(() => {
+                    document.getElementById('ann-student-wrap').innerHTML =
+                        '<div class="text-danger">Failed to load announcements.</div>';
+                });
+        })();
+    </script>
+}

@@ -1,0 +1,14 @@
+﻿@* This partial exists so that scaffolded Create/Edit views can call
+   @await Html.RenderPartialAsync("_ValidationScriptsPartial")
+   for client-side validation scripts.
+   You can keep it simple like this: *@
+
+<script src="https://cdnjs.cloudflare.com/ajax/libs/jquery-validate/1.19.5/jquery.validate.min.js"></script>
+<script src="https://cdnjs.cloudflare.com/ajax/libs/jquery-validation-unobtrusive/4.0.0/jquery.validate.unobtrusive.min.js"></script>
+@* Optional client-side validation scripts.
+
+   If you don’t have jQuery validation set up, it’s fine for this
+   partial to be empty – the important part is that it exists so
+   views that call <partial name="_ValidationScriptsPartial" />
+   don’t throw an error.
+*@

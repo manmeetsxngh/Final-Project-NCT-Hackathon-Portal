@@ -1,0 +1,27 @@
+@{
+    ViewData["Title"] = "Judge Dashboard";
+}
+<div class="card shadow-sm">
+  <div class="card-body">
+    <h3 class="card-title">Judge Dashboard</h3>
+    <p>Score assigned teams against the active rubric.</p>
+    <a class="btn btn-outline-primary" href="/Judging/Queue">Scoring Queue</a>
+        <h4 class="mt-4">Announcements</h4>
+        <div id="ann-judge-wrap">
+            <div class="text-muted">Loading announcements…</div>
+        </div>
+
+        @section Scripts {
+            <script>
+                (function loadJudgeAnnouncements(){
+                  fetch('/Announcements/Latest?count=5&audience=judges')
+                    .then(r => r.text())
+                    .then(html => { document.getElementById('ann-judge-wrap').innerHTML = html; })
+                    .catch(() => { document.getElementById('ann-judge-wrap').innerHTML = '<div class="text-danger">Failed to load announcements.</div>'; });
+                })();
+            </script>
+        }
+
+        
+  </div>
+</div>

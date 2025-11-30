@@ -1,0 +1,49 @@
+﻿@model NCTPortal.Models.Team
+@{
+    ViewData["Title"] = "My Team Submissions";
+}
+
+<div class="container mt-4 mb-5">
+    <h2 class="fw-bold">My Team Submissions</h2>
+    <p class="text-muted mb-3">@Model.Name</p>
+
+    <a href="/Submissions/Upload" class="btn btn-primary mb-3">Upload New Submission</a>
+
+    @if (!Model.Submissions.Any())
+    {
+        <div class="alert alert-warning">No submissions yet.</div>
+        return;
+    }
+
+    <table class="table table-bordered table-striped">
+        <thead>
+            <tr>
+                <th>Title</th>
+                <th>Type</th>
+                <th>Repository</th>
+                <th>File</th>
+            </tr>
+        </thead>
+        <tbody>
+            @foreach (var s in Model.Submissions)
+            {
+                <tr>
+                    <td>@s.Title</td>
+                    <td>@s.Type</td>
+                    <td>
+                        @if (!string.IsNullOrWhiteSpace(s.RepoUrl))
+                        {
+                            <a href="@s.RepoUrl" target="_blank" class="btn btn-sm btn-outline-dark">Repo</a>
+                        }
+                    </td>
+                    <td>
+                        @if (!string.IsNullOrWhiteSpace(s.FilePath))
+                        {
+                            <a href="@s.FilePath" class="btn btn-sm btn-dark">Download</a>
+                        }
+                    </td>
+                </tr>
+            }
+        </tbody>
+    </table>
+</div>

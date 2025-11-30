@@ -1,0 +1,64 @@
+﻿@model NCTPortal.Controllers.TeamFeedbackVm
+@{
+    ViewData["Title"] = "Team Feedback";
+}
+
+<h3>Feedback – @Model.TeamName</h3>
+
+<div class="row g-4">
+    <div class="col-12 col-lg-6">
+        <div class="card shadow-sm">
+            <div class="card-body">
+                <h5 class="card-title mb-3">Judge feedback</h5>
+                @if (Model.JudgeFeedback.Count == 0)
+                {
+                    <div class="text-muted">No judge feedback yet.</div>
+                }
+                else
+                {
+                    <ul class="list-group list-group-flush">
+                        @foreach (var f in Model.JudgeFeedback)
+                        {
+                            <li class="list-group-item">
+                                <div class="fw-semibold">@f.Title</div>
+                               
+                                <div>@Html.Raw(f.Comment)</div>
+                                <div class="small text-muted mt-1">
+                                    @f.CreatedAt.ToLocalTime():f
+                                </div>
+                            </li>
+                        }
+                    </ul>
+                }
+            </div>
+        </div>
+    </div>
+
+    <div class="col-12 col-lg-6">
+        <div class="card shadow-sm">
+            <div class="card-body">
+                <h5 class="card-title mb-3">Mentor feedback</h5>
+                @if (Model.MentorFeedback.Count == 0)
+                {
+                    <div class="text-muted">No mentor feedback yet.</div>
+                }
+                else
+                {
+                    <ul class="list-group list-group-flush">
+                        @foreach (var f in Model.MentorFeedback)
+                        {
+                            <li class="list-group-item">
+                                <div class="fw-semibold">@f.Title</div>
+                               
+                                <div>@Html.Raw(f.Comment)</div>
+                                <div class="small text-muted mt-1">
+                                    @f.CreatedAt.ToLocalTime():f
+                                </div>
+                            </li>
+                        }
+                    </ul>
+                }
+            </div>
+        </div>
+    </div>
+</div>

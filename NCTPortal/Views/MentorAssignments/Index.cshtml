@@ -1,0 +1,18 @@
+@model IEnumerable<NCTPortal.Models.MentorAssignment>
+@{
+    ViewData["Title"] = "Mentor Assignments";
+}
+<h3>All Mentor Assignments</h3>
+<table class="table table-striped">
+  <thead><tr><th>Team</th><th>Mentor</th><th>Notes</th><th>Created</th></tr></thead>
+  <tbody>
+  @foreach (var m in Model) {
+    <tr>
+      <td>@m.Team?.Name</td>
+      <td>@m.Mentor?.DisplayName</td>
+      <td>@m.Notes</td>
+      <td>@m.CreatedAt</td>
+    </tr>
+  }
+  </tbody>
+</table>

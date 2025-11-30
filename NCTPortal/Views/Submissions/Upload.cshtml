@@ -1,0 +1,35 @@
+﻿@{
+    ViewData["Title"] = "Upload Submission";
+}
+
+<div class="container mt-4 mb-5">
+    <h2 class="fw-bold">Upload Submission</h2>
+    <form method="post" enctype="multipart/form-data">
+        <div class="mb-3">
+            <label>Title</label>
+            <input name="title" class="form-control" required />
+        </div>
+
+        <div class="mb-3">
+            <label>Type</label>
+            <select name="type" class="form-control">
+                <option value="Code">Code</option>
+                <option value="Presentation">Presentation</option>
+                <option value="Report">Report</option>
+            </select>
+        </div>
+
+        <div class="mb-3">
+            <label>Repository URL</label>
+            <input name="repoUrl" class="form-control" placeholder="https://github.com/..." />
+        </div>
+
+        <div class="mb-3">
+            <label>File</label>
+            <input type="file" name="file" class="form-control" />
+        </div>
+
+        <button type="submit" class="btn btn-primary">Upload</button>
+        <a href="/Submissions/Mine" class="btn btn-secondary">Cancel</a>
+    </form>
+</div>

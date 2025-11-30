@@ -1,0 +1,76 @@
+﻿@{
+    Layout = null;
+    var title = "Team Certificate";
+}
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="utf-8" />
+    <title>@title</title>
+
+    <style>
+        body {
+            font-family: Arial, sans-serif;
+            padding: 40px;
+            background: #f7f7f7;
+        }
+
+        .cert-box {
+            background: white;
+            padding: 40px;
+            border-radius: 10px;
+            box-shadow: 0 4px 12px rgba(0,0,0,0.1);
+            max-width: 900px;
+            margin: auto;
+            text-align: center;
+        }
+
+        .cert-title {
+            font-size: 36px;
+            font-weight: bold;
+            margin-bottom: 10px;
+        }
+
+        .cert-sub {
+            font-size: 22px;
+            margin-bottom: 20px;
+        }
+
+        .cert-field {
+            font-size: 20px;
+            margin: 8px 0;
+        }
+
+        @@media print {
+            body {
+                background: white;
+            }
+
+            .cert-box {
+                box-shadow: none;
+            }
+        }
+    </style>
+</head>
+<body>
+    <div class="cert-box">
+        <div class="cert-title">@ViewBag.EventName – Team Award</div>
+
+        <div class="cert-sub">
+            This is to certify that the team:
+        </div>
+
+        <div class="cert-field"><strong>@ViewBag.TeamName</strong></div>
+
+        <div class="cert-field">Rank Achieved: <strong>@ViewBag.Rank</strong></div>
+        <div class="cert-field">Score: <strong>@ViewBag.Score</strong></div>
+        <div class="cert-field">Performance: <strong>@ViewBag.Percent %</strong></div>
+
+        <hr />
+
+        <div class="cert-field">Event: @ViewBag.EventName</div>
+        <div class="cert-field">Date: @ViewBag.EventDate</div>
+    </div>
+</body>
+</html>

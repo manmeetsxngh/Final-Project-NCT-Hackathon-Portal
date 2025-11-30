@@ -1,0 +1,49 @@
+﻿@model NCTPortal.Models.Team
+@{
+    ViewData["Title"] = "My Team";
+}
+<h3>My Team</h3>
+
+@if (TempData["Msg"] != null)
+{
+    <div class="alert alert-info">@TempData["Msg"]</div>
+}
+
+@if (Model == null)
+{
+    <p>You are not in a team yet.</p>
+    <p>
+        <a class="btn btn-primary" href="/Teams/Create">Create Team</a>
+        <a class="btn btn-outline-secondary" href="/Teams">Browse Teams</a>
+    </p>
+}
+else
+{
+    <div class="card card-body mb-3">
+        <div><strong>Name:</strong> @Model.Name</div>
+        <div><strong>Track:</strong> @Model.Track</div>
+        <div><strong>College:</strong> @Model.College</div>
+    </div>
+
+    <h5>Members</h5>
+    <ul class="list-group mb-3">
+        @foreach (var m in (Model.Members ?? new List<NCTPortal.Models.TeamMember>()))
+        {
+            <li class="list-group-item d-flex justify-content-between">
+                <span>@(m.User?.DisplayName ?? m.UserId)</span>
+                @if (m.IsCaptain)
+                {
+                    <span class="badge bg-primary">Captain</span>
+                }
+            </li>
+        }
+    </ul>
+
+    <form method="post" asp-action="Leave" asp-controller="Teams">
+        <input type="hidden" name="id" value="@Model.Id" />
+        <button class="btn btn-outline-danger"
+                onclick="return confirm('Leave this team?');">
+            Leave Team
+        </button>
+    </form>
+}

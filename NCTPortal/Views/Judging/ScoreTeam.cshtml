@@ -1,0 +1,54 @@
+﻿@model NCTPortal.Models.Team
+@using NCTPortal.Models
+@{
+    ViewData["Title"] = "Score " + Model.Name;
+    var rubric = (Rubric)ViewBag.Rubric;
+    var myScores = (IEnumerable<JudgeScore>)ViewBag.MyScores ?? Enumerable.Empty<JudgeScore>();
+    Func<int, int?> prev = cid => myScores.FirstOrDefault(x => x.RubricCriterionId == cid)?.Score;
+    Func<int, string?> prevC = cid => myScores.FirstOrDefault(x => x.RubricCriterionId == cid)?.Comment;
+}
+<h3>Score: @Model.Name</h3>
+
+<form asp-controller="Judging" asp-action="SubmitScores" method="post">
+    @Html.AntiForgeryToken()
+
+    <input type="hidden" name="teamId" value="@Model.Id" />
+
+    <div class="mb-3">
+        <label class="form-label">Round</label>
+        <input class="form-control" name="round" placeholder="prelim / final" />
+    </div>
+
+    <table class="table table-bordered align-middle">
+        <thead>
+            <tr>
+                <th>Criterion</th>
+                <th>Max</th>
+                <th>Weight</th>
+                <th>Score</th>
+                <th>Comment</th>
+            </tr>
+        </thead>
+        <tbody>
+            @foreach (var c in rubric.Criteria.OrderBy(x => x.Id))
+            {
+                var old = prev(c.Id);
+                var oldC = prevC(c.Id);
+                <tr>
+                    <td>@c.Name</td>
+                    <td>@c.MaxScore</td>
+                    <td>@c.Weight</td>
+                    <td style="width:140px">
+                        <input type="hidden" name="criterionId" value="@c.Id" />
+                        <input class="form-control" type="number" name="score" min="0" max="@c.MaxScore" value="@(old ?? 0)" required />
+                    </td>
+                    <td><input class="form-control" name="comment" value="@oldC" /></td>
+                </tr>
+            }
+        </tbody>
+    </table>
+
+    <button class="btn btn-primary">Save Scores</button>
+    <a class="btn btn-outline-secondary" href="/Judging/Feedback?teamId=@Model.Id">Write Feedback</a>
+    <a class="btn btn-outline-secondary" href="/Judging/Queue">Back</a>
+</form>

@@ -1,0 +1,31 @@
+﻿@{
+    ViewData["Title"] = "Email Test";
+}
+<h3>Email Test</h3>
+
+@if (TempData["Msg"] != null)
+{
+    <div class="alert alert-info">@TempData["Msg"]</div>
+}
+
+<form method="post">
+    @Html.AntiForgeryToken()
+
+    <div class="mb-3">
+        <label class="form-label">To</label>
+        <input class="form-control" name="to" placeholder="recipient@example.com" required />
+    </div>
+
+    <div class="mb-3">
+        <label class="form-label">Subject</label>
+        <input class="form-control" name="subject" value="NCT Portal Test Email" />
+    </div>
+
+    <div class="mb-3">
+        <label class="form-label">HTML Message</label>
+        <textarea class="form-control" name="message" rows="6"><p>This is a test email from NCT Portal.</p></textarea>
+    </div>
+
+    <button class="btn btn-primary">Send</button>
+    <a class="btn btn-outline-secondary" href="/Dashboard/Coordinator">Back</a>
+</form>

@@ -1,0 +1,94 @@
+@model IEnumerable<NCTPortal.Models.Announcement>
+@{
+    ViewData["Title"] = "Announcements";
+    var audience = (string?)ViewBag.Audience;
+    bool isCoord = User.IsInRole("Coordinator");
+}
+<h3>Announcements</h3>
+
+@if (TempData["Msg"] != null)
+{
+    <div class="alert alert-success">@TempData["Msg"]</div>
+}
+
+<div class="d-flex justify-content-between align-items-center mb-3">
+    <form class="d-flex" method="get">
+        <select name="audience" class="form-select me-2" style="max-width:220px">
+            @* no inline C# in attributes — render two branches *@
+            @if (string.IsNullOrEmpty(audience))
+            {
+                <option value="" selected>All audiences</option>
+            }
+            else
+            {
+                <option value="">All audiences</option>
+            }
+
+            @if (audience == "all")
+            {
+                <option value="all" selected>All</option>
+            }
+            else
+            {
+                <option value="all">All</option>
+            }
+            @if (audience == "students")
+            {
+                <option value="students" selected>Students</option>
+            }
+            else
+            {
+                <option value="students">Students</option>
+            }
+            @if (audience == "mentors")
+            {
+                <option value="mentors" selected>Mentors</option>
+            }
+            else
+            {
+                <option value="mentors">Mentors</option>
+            }
+            @if (audience == "judges")
+            {
+                <option value="judges" selected>Judges</option>
+            }
+            else
+            {
+                <option value="judges">Judges</option>
+            }
+        </select>
+        <button class="btn btn-outline-primary">Filter</button>
+    </form>
+
+    @if (isCoord)
+    {
+        <a class="btn btn-primary" href="/Announcements/Create">New Announcement</a>
+    }
+</div>
+
+<div class="list-group">
+    @foreach (var a in Model)
+    {
+        <div class="list-group-item list-group-item-action">
+            <div class="d-flex justify-content-between">
+                <h5 class="mb-1">@a.Title</h5>
+                <small class="text-muted">@a.CreatedAt.ToLocalTime()</small>
+            </div>
+            <div class="mb-1">@Html.Raw(a.Body)</div>
+            <div class="d-flex justify-content-between">
+                <small class="text-muted">Audience: @a.Audience</small>
+                <div>
+                    <a class="btn btn-sm btn-outline-secondary" href="/Announcements/Details/@a.Id">Open</a>
+                    @if (isCoord)
+                    {
+                        <a class="btn btn-sm btn-outline-primary" href="/Announcements/Edit/@a.Id">Edit</a>
+                        <form method="post" action="/Announcements/Delete/@a.Id" class="d-inline">
+                            @Html.AntiForgeryToken()
+                            <button class="btn btn-sm btn-outline-danger" onclick="return confirm('Delete this announcement?')">Delete</button>
+                        </form>
+                    }
+                </div>
+            </div>
+        </div>
+    }
+</div>

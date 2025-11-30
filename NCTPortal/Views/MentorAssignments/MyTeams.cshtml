@@ -1,0 +1,13 @@
+@model IEnumerable<NCTPortal.Models.MentorAssignment>
+@{
+    ViewData["Title"] = "My Teams";
+}
+<h3>My Teams</h3>
+<ul class="list-group">
+@foreach (var m in Model) {
+  <li class="list-group-item d-flex justify-content-between">
+    <span>@m.Team?.Name</span>
+    <small class="text-muted">@m.CreatedAt</small>
+  </li>
+}
+</ul>

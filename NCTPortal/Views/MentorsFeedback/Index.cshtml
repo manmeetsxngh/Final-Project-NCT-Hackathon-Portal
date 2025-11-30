@@ -1,0 +1,62 @@
+﻿@using NCTPortal.ViewModels
+@model IEnumerable<TeamFeedbackRowViewModel>
+
+@{
+    ViewData["Title"] = "Mentor Feedback";
+}
+
+<div class="container py-4">
+    @if (TempData["Msg"] != null)
+    {
+        <div class="alert alert-success">@TempData["Msg"]</div>
+    }
+
+    <h3 class="mb-3">Mentor Feedback</h3>
+    <p class="text-muted">
+        Teams assigned to you and the feedback you have submitted.
+    </p>
+
+    @if (!Model.Any())
+    {
+        <p class="text-muted">You do not have any assigned teams yet.</p>
+    }
+    else
+    {
+        <table class="table table-striped align-middle">
+            <thead>
+                <tr>
+                    <th>Team</th>
+                    <th class="text-center">Feedback count</th>
+                    <th>Last updated</th>
+                    <th></th>
+                </tr>
+            </thead>
+            <tbody>
+                @foreach (var row in Model)
+                {
+                    <tr>
+                        <td>@row.TeamName</td>
+                        <td class="text-center">@row.FeedbackCount</td>
+                        <td>
+                            @if (row.LastUpdated.HasValue)
+                            {
+                                @row.LastUpdated.Value.ToLocalTime().ToString("yyyy-MM-dd HH:mm")
+                            }
+                            else
+                            {
+                                <span class="text-muted">—</span>
+                            }
+                        </td>
+                        <td class="text-end">
+                            <a class="btn btn-sm btn-outline-primary"
+                               asp-action="Create"
+                               asp-route-teamId="@row.TeamId">
+                                New feedback
+                            </a>
+                        </td>
+                    </tr>
+                }
+            </tbody>
+        </table>
+    }
+</div>

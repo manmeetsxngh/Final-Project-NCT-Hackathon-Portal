@@ -1,0 +1,39 @@
+﻿@using NCTPortal.Models
+@{
+    ViewData["Title"] = "Create Slot";
+    var teams = (IEnumerable<NCTPortal.Models.Team>)ViewBag.Teams ?? Enumerable.Empty<NCTPortal.Models.Team>();
+}
+<h3>Create Slot</h3>
+
+<form asp-controller="Schedule" asp-action="Create" method="post">
+    @Html.AntiForgeryToken()
+
+    <div class="mb-3">
+        <label class="form-label">Team (optional)</label>
+        <select name="teamId" class="form-select">
+            <option value="">-- Unassigned --</option>
+            @foreach (var t in teams)
+            {
+                <option value="@t.Id">@t.Name</option>
+            }
+        </select>
+    </div>
+
+    <div class="row g-2 mb-3">
+        <div class="col-md-6">
+            <label class="form-label">Start (Local)</label>
+            <input class="form-control" type="datetime-local" name="startLocal" required />
+        </div>
+        <div class="col-md-3">
+            <label class="form-label">Duration (minutes)</label>
+            <input class="form-control" type="number" name="minutes" value="15" min="5" required />
+        </div>
+        <div class="col-md-3">
+            <label class="form-label">Room</label>
+            <input class="form-control" name="room" />
+        </div>
+    </div>
+
+    <button class="btn btn-primary">Create</button>
+    <a class="btn btn-outline-secondary" href="/Schedule">Back</a>
+</form>

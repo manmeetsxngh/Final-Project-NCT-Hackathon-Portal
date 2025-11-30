@@ -1,0 +1,36 @@
+﻿@model IEnumerable<NCTPortal.Models.Challenge>
+@{
+    ViewData["Title"] = "Manage Challenges";
+}
+<h3>Manage Challenges</h3>
+
+@if (TempData["Msg"] != null)
+{
+    <div class="alert alert-success">@TempData["Msg"]</div>
+}
+
+<p><a class="btn btn-primary" href="/Challenges/Create">New Challenge</a></p>
+
+<table class="table table-striped">
+    <thead>
+        <tr><th>Title</th><th>Points</th><th>Due</th><th>Status</th><th class="text-end">Actions</th></tr>
+    </thead>
+    <tbody>
+        @foreach (var c in Model)
+        {
+            <tr>
+                <td>@c.Title</td>
+                <td>@c.Points</td>
+                <td>@(c.DueUtc.HasValue? c.DueUtc.Value.ToLocalTime().ToString("g") : "-")</td>
+                <td>@(c.IsActive ? "Active" : "Hidden")</td>
+                <td class="text-end">
+                    <a class="btn btn-sm btn-outline-primary" href="/Challenges/Edit/@c.Id">Edit</a>
+                    <form method="post" action="/Challenges/Delete/@c.Id" class="d-inline">
+                        @Html.AntiForgeryToken()
+                        <button class="btn btn-sm btn-outline-danger" onclick="return confirm('Delete this challenge?')">Delete</button>
+                    </form>
+                </td>
+            </tr>
+        }
+    </tbody>
+</table>

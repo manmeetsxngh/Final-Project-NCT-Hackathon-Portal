@@ -1,0 +1,47 @@
+﻿@model IEnumerable<NCTPortal.Models.Challenge>
+@{
+    ViewData["Title"] = "Challenges";
+    var my = ViewBag.My as Dictionary<int, string> ?? new();
+}
+<h3>Challenges</h3>
+
+@if (TempData["Msg"] != null)
+{
+    <div class="alert alert-success">@TempData["Msg"]</div>
+}
+
+<div class="row g-3">
+    @foreach (var c in Model)
+    {
+        var status = my.ContainsKey(c.Id) ? my[c.Id] : "not_started";
+        <div class="col-md-6">
+            <div class="card h-100">
+                <div class="card-body">
+                    <h5 class="card-title">@c.Title</h5>
+                    @if (c.DueUtc.HasValue)
+                    {
+                        <div class="text-muted small">Due: @c.DueUtc.Value.ToLocalTime().ToString("g")</div>
+                    }
+                    <div class="mt-2">@Html.Raw(c.Description)</div>
+                    <div class="mt-3 d-flex justify-content-between align-items-center">
+                        <span class="badge bg-secondary">@c.Points pts</span>
+                        <div>
+                            <a class="btn btn-sm btn-outline-primary" href="/Challenges/Details/@c.Id">Open</a>
+                            @if (status == "not_started")
+                            {
+                                <form method="post" action="/Challenges/Start/@c.Id" class="d-inline">
+                                    @Html.AntiForgeryToken()
+                                    <button class="btn btn-sm btn-primary">Start</button>
+                                </form>
+                            }
+                            else
+                            {
+                                <span class="badge bg-info text-dark">Status: @status</span>
+                            }
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    }
+</div>

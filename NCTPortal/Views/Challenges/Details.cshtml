@@ -1,0 +1,64 @@
+﻿@model NCTPortal.Models.Challenge
+@{
+    ViewData["Title"] = "Challenge";
+    var sc = ViewBag.Progress as NCTPortal.Models.StudentChallenge;
+}
+<h3>@Model.Title</h3>
+<div class="text-muted">
+    @if (Model.DueUtc.HasValue)
+    {
+        <span>Due: @Model.DueUtc.Value.ToLocalTime().ToString("f")</span>
+    }
+    <span class="ms-3">@Model.Points pts</span>
+</div>
+
+<div class="card mt-3">
+    <div class="card-body">
+        @Html.Raw(Model.Description)
+    </div>
+</div>
+
+<div class="mt-3">
+    @if (sc == null)
+    {
+        <form method="post" action="/Challenges/Start/@Model.Id">
+            @Html.AntiForgeryToken()
+            <button class="btn btn-primary">Start</button>
+        </form>
+    }
+    else
+    {
+        <div class="mb-2">
+            <span class="badge bg-info text-dark">Status: @sc.Status</span>
+            @if (sc.SubmittedUtc.HasValue)
+            {
+                <span class="ms-2 text-muted">Submitted: @sc.SubmittedUtc.Value.ToLocalTime()</span>
+            }
+            @if (sc.CompletedUtc.HasValue)
+            {
+                <span class="ms-2 text-muted">Completed: @sc.CompletedUtc.Value.ToLocalTime()</span>
+            }
+        </div>
+
+        <form method="post" action="/Challenges/Submit/@Model.Id" class="mb-2">
+            @Html.AntiForgeryToken()
+            <div class="row g-2">
+                <div class="col-md-6">
+                    <label class="form-label">Submission URL (GitHub, Drive, etc.)</label>
+                    <input class="form-control" name="submittedUrl" value="@sc.SubmittedUrl" />
+                </div>
+                <div class="col-md-6">
+                    <label class="form-label">Notes</label>
+                    <input class="form-control" name="notes" value="@sc.Notes" />
+                </div>
+            </div>
+            <button class="btn btn-outline-primary mt-2">Save / Submit</button>
+        </form>
+
+        <form method="post" action="/Challenges/Complete/@Model.Id">
+            @Html.AntiForgeryToken()
+            <button class="btn btn-success">Mark Completed</button>
+            <a class="btn btn-outline-secondary ms-2" href="/Challenges">Back</a>
+        </form>
+    }
+</div>

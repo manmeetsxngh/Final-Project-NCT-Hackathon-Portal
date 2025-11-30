@@ -1,0 +1,61 @@
+﻿@model NCTPortal.Models.Announcement
+@{
+    ViewData["Title"] = "New Announcement";
+}
+<h3>New Announcement</h3>
+
+<form method="post" asp-action="Create">
+    @Html.AntiForgeryToken()
+
+    <div class="mb-3">
+        <label class="form-label">Title</label>
+        <input class="form-control" name="Title" value="@Model.Title" required />
+    </div>
+
+    <div class="mb-3">
+        <label class="form-label">Audience</label>
+        <select class="form-select" name="Audience">
+            @if (Model.Audience == "all")
+            {
+                <option value="all" selected>All</option>
+            }
+            else
+            {
+                <option value="all">All</option>
+            }
+            @if (Model.Audience == "students")
+            {
+                <option value="students" selected>Students</option>
+            }
+            else
+            {
+                <option value="students">Students</option>
+            }
+            @if (Model.Audience == "mentors")
+            {
+                <option value="mentors" selected>Mentors</option>
+            }
+            else
+            {
+                <option value="mentors">Mentors</option>
+            }
+            @if (Model.Audience == "judges")
+            {
+                <option value="judges" selected>Judges</option>
+            }
+            else
+            {
+                <option value="judges">Judges</option>
+            }
+        </select>
+    </div>
+
+    <div class="mb-3">
+        <label class="form-label">Body (HTML allowed)</label>
+        <textarea class="form-control" name="Body" rows="8" placeholder="<p>Content...</p>">@Model.Body</textarea>
+        <div class="form-text">You can use basic HTML like &lt;p&gt;, &lt;strong&gt;, &lt;a&gt;.</div>
+    </div>
+
+    <button class="btn btn-primary">Publish</button>
+    <a class="btn btn-outline-secondary" href="/Announcements">Cancel</a>
+</form>

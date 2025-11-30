@@ -1,0 +1,14 @@
+﻿@model IEnumerable<NCTPortal.Models.Announcement>
+<div class="list-group">
+    @foreach (var a in Model)
+    {
+        <div class="list-group-item">
+            <div class="d-flex justify-content-between">
+                <strong>@a.Title</strong>
+                <small class="text-muted">@a.CreatedAt.ToLocalTime()</small>
+            </div>
+            <div class="text-muted">Audience: @a.Audience</div>
+            <div>@Html.Raw(a.Body)</div>
+        </div>
+    }
+</div>

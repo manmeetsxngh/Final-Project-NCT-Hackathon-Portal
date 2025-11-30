@@ -1,0 +1,188 @@
+﻿@model IEnumerable<NCTPortal.Controllers.PublicController.PublicLeaderRow>
+@{
+    ViewData["Title"] = "Live Leaderboard";
+    var maxPossible = (double)(ViewBag.MaxPossible ?? 1.0);
+
+    Func<int, string> medal = rank =>
+        rank == 1 ? "🥇" :
+        rank == 2 ? "🥈" :
+        rank == 3 ? "🥉" : "";
+}
+<!DOCTYPE html>
+<html>
+<head>
+    <meta charset="utf-8" />
+    <title>@ViewData["Title"]</title>
+    <meta http-equiv="refresh" content="30">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <style>
+        :root {
+            --bg: #0b0f19;
+            --card: #121829;
+            --text: #e6eefc;
+            --muted: #98a2b3;
+            --accent: #3b82f6;
+            --gold: #facc15;
+            --silver: #e5e7eb;
+            --bronze: #f59e0b;
+        }
+
+        body {
+            background: var(--bg);
+            color: var(--text);
+            font-family: system-ui, -apple-system, Segoe UI, Roboto, sans-serif;
+            margin: 0;
+        }
+
+        .wrap {
+            max-width: 1100px;
+            margin: 32px auto;
+            padding: 0 16px;
+        }
+
+        h1 {
+            font-weight: 700;
+            margin: 8px 0 4px;
+        }
+
+        .subtitle {
+            color: var(--muted);
+            margin-bottom: 24px;
+        }
+
+        .board {
+            width: 100%;
+            border-collapse: collapse;
+            background: var(--card);
+            border-radius: 16px;
+            overflow: hidden;
+            box-shadow: 0 10px 30px rgba(0,0,0,.35);
+        }
+
+            .board thead th {
+                text-align: left;
+                padding: 14px 16px;
+                font-weight: 600;
+                font-size: 14px;
+                color: var(--muted);
+                background: rgba(255,255,255,0.03);
+            }
+
+            .board tbody td {
+                padding: 14px 16px;
+                border-top: 1px solid rgba(255,255,255,0.06);
+                vertical-align: middle;
+            }
+
+        .right {
+            text-align: right;
+        }
+
+        .rank-badge {
+            display: inline-flex;
+            align-items: center;
+            gap: 8px;
+            font-weight: 700;
+        }
+
+        .medal {
+            font-size: 20px;
+        }
+
+        .bar {
+            height: 10px;
+            background: rgba(255,255,255,0.08);
+            border-radius: 999px;
+            overflow: hidden;
+        }
+
+            .bar > span {
+                display: block;
+                height: 100%;
+                background: var(--accent);
+                width: 0;
+                transition: width .6s ease;
+            }
+
+        .gold > span {
+            background: var(--gold);
+        }
+
+        .silver > span {
+            background: var(--silver);
+        }
+
+        .bronze > span {
+            background: var(--bronze);
+        }
+
+        .footer {
+            color: var(--muted);
+            margin-top: 12px;
+            font-size: 12px;
+        }
+
+        @@media (max-width: 720px) {
+            .hide-sm {
+                display: none;
+            }
+        }
+    </style>
+</head>
+<body>
+    <div class="wrap">
+        <h1>Live Leaderboard</h1>
+        <div class="subtitle">Auto-refreshes every 30 seconds • Scores shown as weighted totals</div>
+
+        <table class="board">
+            <thead>
+                <tr>
+                    <th style="width:90px;">Rank</th>
+                    <th>Team</th>
+                    <th class="right hide-sm" style="width:140px;">Total</th>
+                    <th class="right hide-sm" style="width:110px;">Judges</th>
+                    <th style="width:280px;">Progress</th>
+                </tr>
+            </thead>
+            <tbody>
+                @{
+                    var i = 1;
+                    var rows = Model.ToList();
+                    foreach (var r in rows)
+                    {
+                        var pct = maxPossible > 0 ? Math.Max(0, Math.Min(1.0, r.Total / maxPossible)) : 0;
+                        var width = (int)Math.Round(pct * 100);
+                        var cls = i == 1 ? "gold" : i == 2 ? "silver" : i == 3 ? "bronze" : "";
+                        <tr>
+                            <td>
+                                <span class="rank-badge">
+                                    <span class="medal">@medal(i)</span>
+                                    <span>#@i</span>
+                                </span>
+                            </td>
+                            <td>@r.TeamName</td>
+                            <td class="right hide-sm">@String.Format("{0:0.000}", r.Total)</td>
+                            <td class="right hide-sm">@r.JudgeCount</td>
+                            <td>
+                                <div class="bar @cls"><span style="width:@width%"></span></div>
+                            </td>
+                        </tr>
+                        i++;
+                    }
+                }
+            </tbody>
+        </table>
+
+        <div class="footer">
+            Max possible (sum of weights): @String.Format("{0:0.###}", maxPossible) •
+            Last updated: @DateTime.Now.ToString("yyyy-MM-dd HH:mm:ss")
+        </div>
+    </div>
+
+    <script>
+        document.querySelectorAll('.bar > span').forEach((el) => {
+          const w = el.style.width; el.style.width = '0'; setTimeout(() => { el.style.width = w; }, 30);
+        });
+    </script>
+</body>
+</html>
